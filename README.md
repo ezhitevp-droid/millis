@@ -1,56 +1,197 @@
-🚀 **Another Step Forward in My Electronics and Embedded Systems Learning Journey!**
+# Write Clean Embedded Code – Refactoring Arduino Sketch Using Functions and millis()
 
-I'm excited to share my hands-on practical experience in designing and implementing **three basic electronic circuits using Arduino Uno and a breadboard** as part of my technical learning journey.
+## 1. Project Overview
 
-This practical exercise focused on understanding fundamental electronic components, circuit connections, hardware interfacing, and Arduino programming.
+This project demonstrates how to write clean, structured, and efficient embedded C/C++ code for Arduino. The main objective is to refactor a basic Arduino sketch into reusable functions, add meaningful comments, and replace the blocking `delay()` function with the non-blocking `millis()` function.
 
-🔧 **Project Implementation:**
+The implementation improves code readability, maintainability, and responsiveness, which are important practices in embedded systems development.
 
-I successfully designed and implemented the following three circuits:
+## 2. Objectives
 
-💡 **1. LED Interfacing Circuit**
-- Connected an LED to the Arduino digital output pin.
-- Used a 220Ω resistor to limit current and protect the LED.
-- Implemented LED ON/OFF control through Arduino programming.
+- Understand the importance of clean embedded programming.
+- Refactor Arduino code into separate reusable functions.
+- Add meaningful comments to improve code understanding.
+- Avoid using the blocking `delay()` function.
+- Implement non-blocking timing using `millis()`.
+- Improve program structure and execution efficiency.
 
-🔊 **2. Buzzer Interfacing Circuit**
-- Interfaced an active buzzer with Arduino Uno.
-- Configured digital output to control the buzzer.
-- Tested the buzzer activation through program logic.
+## 3. Components Required
 
-🔘 **3. Push Button Interfacing Circuit**
-- Connected a push button to an Arduino digital input pin.
-- Implemented a 10kΩ pull-down resistor for stable input detection.
-- Used button input to control the LED and buzzer simultaneously.
+| S.No | Component | Quantity |
+|---|---|---|
+| 1 | Arduino Uno | 1 |
+| 2 | LED | 1 |
+| 3 | 220Ω Resistor | 1 |
+| 4 | Breadboard | 1 |
+| 5 | Jumper Wires | As required |
 
-💻 **Tools and Technologies Used:**
-- Arduino Uno
-- Breadboard and jumper wires
-- LED, active buzzer and push button
-- 220Ω and 10kΩ resistors
+## 4. Software Requirements
+
 - Arduino IDE
-- Tinkercad Circuits for circuit design and simulation
+- Arduino Uno
+- Tinkercad Circuits (for simulation)
+- Embedded C/C++ programming
 
-📚 **Key Technical Learnings:**
+## 5. Circuit Connections
 
-Through this practical implementation, I gained valuable knowledge and experience in:
+| Arduino Pin | Component |
+|---|---|
+| Digital Pin 9 | LED Anode through 220Ω resistor |
+| GND | LED Cathode |
 
-- Understanding breadboard structure and internal connections.
-- Learning basic electronic circuit design and wiring techniques.
-- Interfacing input and output devices with a microcontroller.
-- Understanding digital input and output operations.
-- Implementing basic embedded C/C++ programming concepts.
-- Identifying connection errors and troubleshooting circuit issues.
-- Designing neat and organized circuit wiring diagrams.
+The LED is connected to digital pin 9 through a 220Ω current-limiting resistor. The other terminal of the LED is connected to GND.
 
-🎯 **My Learning Experience:**
+## 6. Arduino Program
 
-This activity helped me connect theoretical electronics concepts with practical hardware implementation. It also strengthened my understanding of microcontroller interfacing and gave me more confidence in working with electronic components.
+The following program uses separate functions and the `millis()` function to blink an LED without blocking the execution of the program.
 
-As an Electronics and Communication Engineering (ECE) student, I believe that consistent hands-on practice is essential for developing strong technical foundations in Embedded Systems, IoT, and Hardware Development.
+```cpp
+// Define LED pin
+const int ledPin = 9;
 
-I'm looking forward to applying these fundamentals in more advanced electronics and embedded systems projects!
+// Store LED state
+bool ledState = LOW;
 
-**Learning. Building. Improving. Growing. 🚀**
+// Store previous time
+unsigned long previousMillis = 0;
 
-#ElectronicsAndCommunicationEngineering #ECE #EmbeddedSystems #Arduino #Tinkercad #Breadboard #CircuitDesign #HardwareInterfacing #EmbeddedC #Microcontrollers #ElectronicsProjects #HandsOnLearning #EngineeringJourney #PracticalTraining
+// LED blinking interval
+const unsigned long interval = 1000;
+
+// Function declarations
+void initializeLED();
+void updateLED();
+void controlLED();
+
+void setup() {
+  // Initialize LED configuration
+  initializeLED();
+}
+
+void loop() {
+  // Update LED without using delay()
+  updateLED();
+
+  // Perform other program operations
+  controlLED();
+}
+
+// Initialize LED
+void initializeLED() {
+  pinMode(ledPin, OUTPUT);
+  digitalWrite(ledPin, LOW);
+}
+
+// Non-blocking LED blinking function
+void updateLED() {
+  unsigned long currentMillis = millis();
+
+  // Check whether the interval has elapsed
+  if (currentMillis - previousMillis >= interval) {
+
+    // Update previous time
+    previousMillis = currentMillis;
+
+    // Change LED state
+    ledState = !ledState;
+
+    digitalWrite(ledPin, ledState);
+  }
+}
+
+// Function for additional operations
+void controlLED() {
+  // Additional sensor or output operations
+  // can be added here without blocking execution.
+}
+```
+
+## 7. Understanding millis()
+
+The `millis()` function returns the number of milliseconds elapsed since the Arduino board started running the current program.
+
+Unlike `delay()`, it does not stop the execution of the program.
+
+**Example:**
+
+- `millis()` records the current running time.
+- `previousMillis` stores the previous timing value.
+- `interval` defines the required time interval.
+- When the interval is reached, the LED changes its state.
+
+This technique is called non-blocking programming.
+
+## 8. Importance of Functions
+
+The program is divided into separate functions to make the code easier to understand and maintain.
+
+| Function | Purpose |
+|---|---|
+| `setup()` | Initializes the Arduino program |
+| `loop()` | Repeatedly executes the main program |
+| `initializeLED()` | Configures the LED pin |
+| `updateLED()` | Controls LED blinking using millis() |
+| `controlLED()` | Provides a section for additional operations |
+
+## 9. Advantages of Using millis()
+
+- Prevents blocking during program execution.
+- Allows multiple tasks to run independently.
+- Improves system responsiveness.
+- Makes sensor monitoring easier.
+- Supports multitasking-style embedded programming.
+- Improves code flexibility and maintainability.
+
+## 10. Testing Procedure
+
+1. Open Tinkercad Circuits.
+2. Create a new circuit.
+3. Place an Arduino Uno and breadboard.
+4. Connect an LED to digital pin 9 using a 220Ω resistor.
+5. Connect the LED cathode to GND.
+6. Open the Arduino code editor.
+7. Enter the refactored Arduino program.
+8. Start the simulation.
+9. Observe the LED blinking at one-second intervals.
+10. Verify that the program contains no `delay()` function.
+
+## 11. Expected Output
+
+The LED continuously switches between ON and OFF states at one-second intervals.
+
+| Time Interval | LED Status |
+|---|---|
+| 0–1 second | OFF |
+| 1–2 seconds | ON |
+| 2–3 seconds | OFF |
+| 3–4 seconds | ON |
+
+The program continues executing without blocking delays.
+
+## 12. Result
+
+Successfully refactored a basic Arduino sketch into separate reusable functions, added meaningful comments, and implemented non-blocking LED blinking using the `millis()` function instead of `delay()`.
+
+## 13. Conclusion
+
+This practical exercise helped develop good embedded programming practices by improving code organization, readability, and responsiveness. Using functions and non-blocking timing techniques is essential when developing real-time embedded applications involving multiple sensors, actuators, and communication interfaces.
+
+## 14. Future Improvements
+
+- Interface multiple LEDs with independent timing.
+- Add push-button control without using delay().
+- Integrate sensors and monitor their readings.
+- Implement multiple independent timed tasks.
+- Develop real-time embedded applications using Arduino.
+
+---
+
+**Project Category:** Embedded Systems and Arduino Programming
+
+**Programming Language:** Embedded C/C++
+
+**Hardware Platform:** Arduino Uno
+
+**Simulation Tool:** Tinkercad Circuits
+
+**Key Concepts:** Functions, Code Refactoring, Comments, millis(), Non-Blocking Programming
